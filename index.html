@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0758c9">
+  <meta name="description" content="REVIEWER 1.0 — your personal school reviewer with study tools, quizzes and progress tracking.">
+  <title>REVIEWER 1.0</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <div class="brand"><img src="/icons/icon-192.png" alt="" class="brand-icon"><div><strong>REVIEWER <span>1.0</span></strong><small>Study smarter. Review better.</small></div></div>
+      <button class="avatar-mini" id="openProfile" aria-label="Open profile">👤</button>
+    </header>
+
+    <main>
+      <section class="welcome card">
+        <div><p class="eyebrow">YOUR PERSONAL STUDY SPACE</p><h1>Hello, <span id="welcomeName">Learner</span>!</h1><p>Turn your notes into summaries, flashcards and practice quizzes.</p></div>
+        <div class="mascot">📕</div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat card"><span>✓</span><small>Right answers</small><strong id="accuracy">0%</strong></article>
+        <article class="stat card"><span>🏆</span><small>Highest score</small><strong id="highestScore">0%</strong></article>
+        <article class="stat card"><span>📝</span><small>Quizzes taken</small><strong id="quizCount">0</strong></article>
+      </section>
+
+      <nav class="tabs" aria-label="App sections">
+        <button class="tab active" data-page="review">AI Reviewer</button>
+        <button class="tab" data-page="quiz">Quiz</button>
+        <button class="tab" data-page="stats">Stats</button>
+        <button class="tab" data-page="profile">Profile</button>
+      </nav>
+
+      <section class="page active" id="page-review">
+        <article class="card section-card">
+          <div class="section-heading"><div><p class="eyebrow">STUDY ASSISTANT</p><h2>What are we reviewing?</h2></div><span class="pill">Online + offline</span></div>
+          <label for="studyPrompt">Enter a topic, paste notes, or give an instruction</label>
+          <textarea id="studyPrompt" rows="6" placeholder="Example: Summarize Rule 128 of the Rules of Court. Make key points and 10 situational multiple-choice questions."></textarea>
+          <div class="upload-row">
+            <label class="upload-btn">＋ Attach files<input id="fileInput" type="file" accept="image/*,audio/*,.txt,.md,.csv,.json,.html,.pdf,.docx" multiple></label>
+            <span id="fileCount" class="muted">No files attached</span>
+          </div>
+          <div id="attachments" class="attachments"></div>
+          <div class="action-grid">
+            <button class="primary" id="summarizeBtn">✨ Generate reviewer</button>
+            <button class="secondary" id="qaBtn">✍️ Create Q&amp;A</button>
+            <button class="secondary" id="flashBtn">🗂 Make flashcards</button>
+            <button class="secondary" id="quizFromNotesBtn">🎯 Make quiz</button>
+          </div>
+          <p class="hint">Offline mode uses a built-in study helper. For advanced AI, connect your own secure AI backend in Settings. Never put a private API key in a public website.</p>
+        </article>
+        <article class="card section-card output-card">
+          <div class="section-heading"><div><p class="eyebrow">YOUR GENERATED MATERIAL</p><h2>Study output</h2></div><button class="tiny-btn" id="copyOutput">Copy</button></div>
+          <div id="output" class="output" aria-live="polite"><div class="empty-state"><span>📘</span><strong>Your reviewer will appear here</strong><p>Enter notes or attach study materials, then choose an action above.</p></div></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-quiz">
+        <article class="card section-card">
+          <div class="section-heading"><div><p class="eyebrow">PRACTICE MODE</p><h2>Quiz challenge</h2></div><span class="pill" id="quizProgress">Not started</span></div>
+          <div id="quizArea"><div class="empty-state"><span>🎓</span><strong>No quiz loaded</strong><p>Generate a quiz from your notes in AI Reviewer, or create a quick practice quiz.</p><button class="primary" id="quickQuizBtn">Start sample quiz</button></div></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-stats">
+        <article class="card section-card"><p class="eyebrow">YOUR PERFORMANCE</p><h2>Learning statistics</h2>
+          <div class="big-stat"><strong id="statsAccuracy">0%</strong><span>Overall accuracy</span></div>
+          <div class="stats-list"><div><span>Quizzes completed</span><strong id="statsQuizzes">0</strong></div><div><span>Total questions answered</span><strong id="statsAnswered">0</strong></div><div><span>Correct answers</span><strong id="statsCorrect">0</strong></div><div><span>Highest quiz score</span><strong id="statsBest">0%</strong></div></div>
+          <h3>Recent quiz results</h3><div id="historyList" class="history-list">No quiz attempts yet.</div>
+          <button class="secondary danger-btn" id="resetStats">Reset statistics</button>
+        </article>
+      </section>
+
+      <section class="page" id="page-profile">
+        <article class="card section-card"><p class="eyebrow">YOUR ACCOUNT ON THIS DEVICE</p><h2>My profile</h2>
+          <div class="profile-avatar" id="profileAvatar">👤</div>
+          <label for="userName">Display name</label><input id="userName" maxlength="40" placeholder="Enter your name">
+          <label for="userBio">About me</label><textarea id="userBio" rows="2" maxlength="140" placeholder="Your study goal..."></textarea>
+          <button class="primary" id="saveProfile">Save profile</button>
+          <p class="hint">This is a local profile stored on this device, not a cloud login or synced account.</p>
+        </article>
+        <article class="card section-card"><p class="eyebrow">PERSONALIZE YOUR SPACE</p><h2>Appearance</h2>
+          <label for="themeSelect">Theme color</label><select id="themeSelect"><option value="blue">Ocean blue</option><option value="midnight">Midnight</option><option value="violet">Violet</option><option value="green">Emerald</option></select>
+          <label for="backgroundSelect">Background style</label><select id="backgroundSelect"><option value="gradient">Blue gradient</option><option value="plain">Clean plain</option><option value="night">Night sky</option></select>
+          <label class="upload-btn wide">Choose background image<input id="backgroundFile" type="file" accept="image/*"></label>
+          <button class="secondary" id="resetAppearance">Reset appearance</button>
+        </article>
+        <article class="card section-card"><p class="eyebrow">ADVANCED AI CONNECTION</p><h2>AI backend settings</h2>
+          <label for="aiEndpoint">Your secure AI endpoint URL</label><input id="aiEndpoint" type="url" placeholder="https://your-server.example/api/review">
+          <label for="aiToken">Optional access token</label><input id="aiToken" type="password" placeholder="Only if your private backend requires it">
+          <button class="primary" id="saveAI">Save AI settings</button>
+          <p class="hint warning">Security: do not publish a provider API key in this front-end app. Use a private server/proxy that keeps the key secret. The endpoint should accept JSON with prompt, action and materials, then return JSON containing a text field.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer>© 2026 · <a href="https://www.facebook.com/EUKENRUANO" target="_blank" rel="noopener noreferrer">Developed by @EUKENRUANO</a></footer>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/script.js"></script>
+</body>
+</html>
