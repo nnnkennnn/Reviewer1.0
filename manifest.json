@@ -1,0 +1,38 @@
+{
+  "background_color": "#ffffff",
+  "description": "REVIEWER 1.0 — your personal school reviewer with study tools, quizzes and progress tracking.",
+  "dir": "ltr",
+  "display": "fullscreen",
+  "name": "reviewer-student10.vercel",
+  "orientation": "portrait",
+  "scope": "/",
+  "short_name": "reviewer-student10.vercel",
+  "start_url": "/https://reviewer-student10.vercel.app",
+  "theme_color": "#0758c9",
+  "icons": [
+    {
+      "src": "https://reviewer-student10.vercel.app/icons/icon-192.png",
+      "isSquare": false,
+      "isPng": true,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 0,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    }
+  ],
+  "id": "Ken",
+  "lang": "en",
+  "shortcuts": [
+    {
+      "name": "Reviewer 1.0",
+      "url": "https://reviewer-student10.vercel.app",
+      "description": null
+    }
+  ],
+  "categories": [
+    "books &amp; reference",
+    "education"
+  ]
+}
